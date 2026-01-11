@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Resources | Cybersecurity 101</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">🧰</div>
+      <div>
+        <h1>Cybersecurity 101</h1>
+        <p>Resources</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Learning Resources</h2>
+    <p class="lead">Safe places to learn and practice.</p>
+    <div id="resList" class="grid" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Always use legal practice platforms.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  const { $ } = window.CYBER101_UTILS;
+  const res = window.CYBER101.resources || [];
+  $("#resList").innerHTML = res.map(r => `
+    <article class="card">
+      <h3 style="margin:0 0 6px 0">${r.name}</h3>
+      <p class="lead" style="margin:0">${r.note}</p>
+    </article>
+  `).join("");
+})();
+</script>
+</body>
+</html>

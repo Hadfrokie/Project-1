@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Cybersecurity 101</title>
+  <meta name="description" content="Beginner-friendly cybersecurity lessons in plain English."/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">🧠</div>
+      <div>
+        <h1>Cybersecurity 101</h1>
+        <p>Beginner-friendly cybersecurity lessons in plain English.</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Start Here</h2>
+    <p class="lead">If you’re new, read these first.</p>
+    <div id="startHere" class="grid" aria-live="polite"></div>
+  </section>
+
+  <hr class="sep"/>
+
+  <section class="card">
+    <h2>Latest Posts</h2>
+    <div id="latestPosts" class="grid" aria-live="polite"></div>
+    <p style="margin-top:12px">
+      <a class="btn primary" href="blog.html">View all posts →</a>
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Learn safely. Practice only in legal labs. ✨</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  const { $, escapeHTML, formatDate } = window.CYBER101_UTILS;
+  const posts = window.CYBER101.posts.slice().sort((a,b) => (b.date > a.date ? 1 : -1));
+
+  function card(p){
+    return `
+      <article class="card post-card">
+        <div class="meta">${escapeHTML(p.category)} • ${formatDate(p.date)} • ${p.minutes} min</div>
+        <h3>${escapeHTML(p.title)}</h3>
+        <p>${escapeHTML(p.excerpt)}</p>
+        <p style="margin-top:12px">
+          <a class="btn good" href="post.html?id=${encodeURIComponent(p.id)}">Read →</a>
+        </p>
+      </article>
+    `;
+  }
+
+  // Start Here: pick first 2 posts (or specific ids)
+  const start = posts.filter(p => ["start-here","phishing-basics"].includes(p.id)).slice(0,2);
+  $("#startHere").innerHTML = start.map(card).join("");
+
+  // Latest: first 3
+  $("#latestPosts").innerHTML = posts.slice(0,3).map(card).join("");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Blog | Cybersecurity 101</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">📰</div>
+      <div>
+        <h1>Cybersecurity 101</h1>
+        <p>Blog</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>All Posts</h2>
+    <p class="lead">Search by title/topic, or filter by category.</p>
+
+    <div class="controls">
+      <input class="input" id="search" type="search" placeholder="Search (e.g., phishing, MFA, passwords)" />
+      <select id="category">
+        <option value="">All categories</option>
+      </select>
+    </div>
+
+    <hr class="sep"/>
+    <div id="posts" class="grid" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Tip: Make small daily progress — consistency wins.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/blog.js"></script>
+</body>
+</html>
